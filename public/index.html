@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Share a secret</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main>
+    <h1>Share a secret</h1>
+    <p class="sub">Encrypted in your browser. The server only ever stores ciphertext.</p>
+
+    <form id="form">
+      <label for="secret">Secret (e.g. an .env file)</label>
+      <textarea id="secret" required placeholder="DATABASE_URL=...&#10;API_KEY=..."></textarea>
+
+      <div class="row">
+        <div>
+          <label for="ttl">Expires after</label>
+          <select id="ttl">
+            <option value="600">10 minutes</option>
+            <option value="3600" selected>1 hour</option>
+            <option value="86400">1 day</option>
+            <option value="604800">7 days</option>
+          </select>
+        </div>
+        <div>
+          <label for="passphrase">Passphrase (optional)</label>
+          <input id="passphrase" type="password" placeholder="leave blank for link-only" />
+        </div>
+      </div>
+
+      <button type="submit" id="submit">Create secure link</button>
+    </form>
+
+    <div id="error" class="error" style="display:none"></div>
+    <div id="result" class="result" style="display:none"></div>
+  </main>
+
+  <script src="/crypto.js"></script>
+  <script src="/create.js"></script>
+</body>
+</html>

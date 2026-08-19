@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>View secret</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main>
+    <h1>View secret</h1>
+    <p class="sub" id="sub">This link can only be opened once. Loading it burns it.</p>
+
+    <div id="passphraseGate" style="display:none">
+      <label for="passphrase">This secret is passphrase-protected</label>
+      <input id="passphrase" type="password" placeholder="Enter passphrase" />
+      <button id="unlockBtn">Reveal secret</button>
+    </div>
+
+    <div id="confirmGate" style="display:none">
+      <p class="hint">Revealing this secret will delete it from the server permanently. Only do this if you're ready to read it now.</p>
+      <button id="confirmBtn">Reveal secret (one-time)</button>
+    </div>
+
+    <div id="error" class="error" style="display:none"></div>
+    <pre class="secret-box" id="secretBox" style="display:none"></pre>
+  </main>
+
+  <script src="/crypto.js"></script>
+  <script src="/view.js"></script>
+</body>
+</html>

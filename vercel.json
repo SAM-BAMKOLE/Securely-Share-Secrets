@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/health", "destination": "/api/index" },
+    { "source": "/share", "destination": "/api/index" },
+    { "source": "/share/:id", "destination": "/api/index" },
+    { "source": "/admin/share/:id", "destination": "/api/index" }
+  ]
+}
