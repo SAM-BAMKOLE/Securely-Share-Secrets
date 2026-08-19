@@ -8,7 +8,9 @@ import { checkRateLimit } from "./lib/rateLimit.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-export const app = express();
+const app = express();
+export { app };
+export default app;
 
 app.use(helmet());
 app.use(express.json());
@@ -16,10 +18,15 @@ app.use(express.json());
 app.use("/share", async (req, res, next) => {
   if (req.method !== "POST") return next();
 
-  const ip = req.headers["x-forwarded-for"]?.split(",")[0]?.trim() ?? req.socket.remoteAddress ?? "unknown";
+  const ip =
+    req.headers["x-forwarded-for"]?.split(",")[0]?.trim() ??
+    req.socket.remoteAddress ??
+    "unknown";
   const allowed = await checkRateLimit(ip);
   if (!allowed) {
-    return res.status(429).json({ error: "Too many requests, try again shortly" });
+    return res
+      .status(429)
+      .json({ error: "Too many requests, try again shortly" });
   }
   next();
 });
